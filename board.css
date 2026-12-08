@@ -199,3 +199,5 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:10px;bo
 .hist{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 14px;margin:-8px 0 16px}
 .hi{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-dim)}
 .hi:first-of-type{border-top:0}
+.sitelinks{font-size:14px;margin:18px 0 0;color:var(--ink-faint)}
+.nw{white-space:nowrap}

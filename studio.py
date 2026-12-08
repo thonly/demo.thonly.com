@@ -24,6 +24,8 @@ ART = {"s1": "#c98b5e", "s2": "#8d5a3b", "s3": "#e2b48c", "h1": "#2a1d17", "h2":
 
 
 def sm(s):
+    # a mark never breaks across lines at its hyphen (found on the phone home, 2026-12-07); text outside tags only
+    s = re.sub(r"(B-(?:Studio|Skills?|Tools?|Origin|Twin|Explorer)℠?)(?![^<]*>)", r'<span class="nw">\1</span>', s)
     return s.replace("℠", '<span class="sm">℠</span>')
 
 
@@ -43,6 +45,8 @@ PEOPLE = {
     "lina": face(ART["s2"], ART["h1"], ART["leaf"], BUN),
     "vanna": face(ART["s3"], ART["h1"], ART["red"]),
     "you": face(ART["s1"], ART["h2"], "var(--ink-faint)"),
+    "thonly": ('<svg class="face" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--ink)"/>'
+               '<text x="20" y="25.5" text-anchor="middle" font-family="IBM Plex Sans,system-ui,sans-serif" font-size="14" font-weight="700" fill="var(--bg)">TH</text></svg>'),
 }
 
 
@@ -208,13 +212,7 @@ APP_RESULTS = lambda t: "".join([
 
 # ══ thonly.com — read-only ══════════════════════════════════════════════════════════════════════════════════════════
 def T1(t):
-    return ('<p class="eyebrow">%s</p><h1 class="disp">%s</h1><p class="lede">%s</p>' % (
-                t("THonly™ Studio", "THonly™ Studio"),
-                t("The studio of THonly™, where its films are made", "ស្ទូឌីយោរបស់ THonly™ ជាកន្លែងដែលខ្សែភាពយន្តរបស់វាត្រូវបានបង្កើត"),
-                t("Art given to the commons, co-created with Miss Aquarius℠. The films are made here and watched at thonly.net.",
-                  "សិល្បៈដែលផ្តល់ជូនសាធារណៈ បង្កើតរួមជាមួយ Miss Aquarius℠។ ខ្សែភាពយន្តត្រូវបានបង្កើតនៅទីនេះ ហើយទស្សនានៅ thonly.net។"))
-            + '<div class="hero">%s</div>' % sample("film", 170)
-            + '<h2 class="sec">%s</h2><p class="lede">%s</p>%s' % (
+    return ('<h1 class="disp">%s</h1><p class="lede">%s</p>%s' % (
                 t("Every maker's B-Studio℠", "B-Studio℠ របស់អ្នកបង្កើតគ្រប់រូប"),
                 t("People publish B-Skills℠: the prompts, skills and agents they made with AI. A B-Skill can make a whole app, a website, art in its maker's style, music, a game, a lesson or a film, so others can make the same, then make it their own.",
                   "មនុស្សផ្សព្វផ្សាយ B-Skill℠៖ សេចក្តីណែនាំ ជំនាញ និងភ្នាក់ងារដែលពួកគេបានបង្កើតជាមួយ AI។ B-Skill មួយអាចបង្កើតកម្មវិធីទាំងមូល គេហទំព័រ សិល្បៈតាមរបៀបរបស់អ្នកបង្កើត តន្ត្រី ហ្គេម មេរៀន ឬខ្សែភាពយន្ត ដើម្បីឱ្យអ្នកដទៃអាចបង្កើតដូចគ្នា រួចកែជារបស់ខ្លួន។"),
@@ -234,17 +232,32 @@ def T1(t):
                      "ចាប់ផ្តើមពី B-Skill របស់នរណាម្នាក់ ហើយធ្វើឱ្យវាក្លាយជារបស់អ្នក។ ផ្តល់វា ឬលក់វាប្រសិនបើលក្ខខណ្ឌរបស់ពួកគេអនុញ្ញាត។ វាតែងតែបង្ហាញថាវាមកពីណា។"))
             + card("agent", t("Ask your agent", "សួរភ្នាក់ងាររបស់អ្នក"),
                    t("You read B-Studio here and use it through your coding agent. Add the B-Studio plugin, then ask it to find, install or publish.",
-                     "អ្នកអាន B-Studio នៅទីនេះ ហើយប្រើវាតាមរយៈភ្នាក់ងារសរសេរកូដរបស់អ្នក។ បន្ថែម plugin B-Studio រួចសួរវាឱ្យស្វែងរក ដំឡើង ឬផ្សព្វផ្សាយ។")))
+                     "អ្នកអាន B-Studio នៅទីនេះ ហើយប្រើវាតាមរយៈភ្នាក់ងារសរសេរកូដរបស់អ្នក។ បន្ថែម plugin B-Studio រួចសួរវាឱ្យស្វែងរក ដំឡើង ឬផ្សព្វផ្សាយ។"))
+            + '<p class="sitelinks"><span class="lnk">%s</span> · <span class="lnk">%s</span> · <span class="lnk">%s</span></p>' % (
+                t("THonly's own studio", "ស្ទូឌីយោផ្ទាល់របស់ THonly"), t("How the order is drawn", "របៀបចាប់ឆ្នោតលំដាប់"), t("About", "អំពី")))
+
+
+def T1S(t):
+    return ('<p class="eyebrow">thonly.com/thonly</p><h1 class="disp">%s</h1><p class="lede">%s</p>' % (
+                t("The studio of THonly™, where its films are made", "ស្ទូឌីយោរបស់ THonly™ ជាកន្លែងដែលខ្សែភាពយន្តរបស់វាត្រូវបានបង្កើត"),
+                t("Art given to the commons, co-created with Miss Aquarius℠. THonly's own B-Studio, at its own address like every maker's. The films are made here and watched at thonly.net.",
+                  "សិល្បៈដែលផ្តល់ជូនសាធារណៈ បង្កើតរួមជាមួយ Miss Aquarius℠។ B-Studio ផ្ទាល់របស់ THonly នៅអាសយដ្ឋានរបស់ខ្លួន ដូចអ្នកបង្កើតគ្រប់រូប។ ខ្សែភាពយន្តត្រូវបានបង្កើតនៅទីនេះ ហើយទស្សនានៅ thonly.net។"))
+            + '<div class="hero">%s</div>' % sample("film", 190)
+            + '<div class="btn ghost">%s</div>' % t("Watch the films at thonly.net", "ទស្សនាខ្សែភាពយន្តនៅ thonly.net")
+            + '<p class="sh">%s</p>' % t("THonly's B-Skills", "B-Skill របស់ THonly")
+            + result(t, "thonly", "thonly/shot-list", "skill", "after", t("Turns a screenplay page into a shot list", "បំប្លែងទំព័ររឿងទៅជាបញ្ជីការថត"))
+            + result(t, "thonly", "thonly/khmer-subtitles", "prompt", "after", t("Subtitles in Khmer and English, timed to the cut", "អក្សររត់ជាភាសាខ្មែរ និងអង់គ្លេស តាមពេលវេលានៃការកាត់"))
+            + '<p class="fine">%s</p>' % t("In search, THonly takes its turn like any maker: one entry, drawn.", "នៅក្នុងការស្វែងរក THonly ទទួលវេនរបស់ខ្លួនដូចអ្នកបង្កើតណាមួយ៖ មួយធាតុ ដោយការចាប់ឆ្នោត។"))
 
 
 def T1D(t):
     nav = "".join('<a%s>%s</a>' % (' class="on"' if i == 0 else "", x) for i, x in enumerate(
-        [t("Search", "ស្វែងរក"), t("The films", "ខ្សែភាពយន្ត"), t("How the order is drawn", "របៀបចាប់ឆ្នោតលំដាប់"), t("Add the plugin", "បន្ថែម plugin"), t("About", "អំពី")]))
+        [t("Search", "ស្វែងរក"), t("THonly's own studio", "ស្ទូឌីយោផ្ទាល់របស់ THonly"), t("How the order is drawn", "របៀបចាប់ឆ្នោតលំដាប់"), t("Add the plugin", "បន្ថែម plugin"), t("About", "អំពី")]))
     res = APP_RESULTS(t)
-    return ('<div class="side"><nav class="nav">%s</nav><div><p class="eyebrow">%s</p><h1 class="disp">%s</h1><p class="lede">%s</p>%s'
+    return ('<div class="side"><nav class="nav">%s</nav><div><h1 class="disp">%s</h1><p class="lede">%s</p>%s'
             '<div class="cols" style="margin-top:20px"><div class="hero">%s</div><div>%s%s</div></div></div></div>'
-            % (nav, t("THonly™ Studio", "THonly™ Studio"), t("The studio of THonly™, where its films are made", "ស្ទូឌីយោរបស់ THonly™ ជាកន្លែងដែលខ្សែភាពយន្តរបស់វាត្រូវបានបង្កើត"),
-               t("Art given to the commons, co-created with Miss Aquarius℠. Search every maker's B-Studio℠ below.", "សិល្បៈដែលផ្តល់ជូនសាធារណៈ បង្កើតរួមជាមួយ Miss Aquarius℠។ ស្វែងរក B-Studio℠ របស់អ្នកបង្កើតគ្រប់រូបខាងក្រោម។"),
+            % (nav, t("Every maker's B-Studio℠", "B-Studio℠ របស់អ្នកបង្កើតគ្រប់រូប"),
+               t("Prompts, skills and agents people made with AI: whole apps, websites, art, music, games, lessons and films. Make the same, then make it your own.", "សេចក្តីណែនាំ ជំនាញ និងភ្នាក់ងារដែលមនុស្សបានបង្កើតជាមួយ AI៖ កម្មវិធីទាំងមូល គេហទំព័រ សិល្បៈ តន្ត្រី ហ្គេម មេរៀន និងខ្សែភាពយន្ត។ បង្កើតដូចគ្នា រួចកែជារបស់អ្នក។"),
                search(t, t("an app for my class", "កម្មវិធីសម្រាប់ថ្នាក់របស់ខ្ញុំ")), sample("app", 260) + makes(t), '<p class="sh">%s</p>' % t("Today's draw", "ការចាប់ឆ្នោតថ្ងៃនេះ"), res))
 
 
@@ -673,7 +686,7 @@ def M18(t):
 # ══ the board list: (id, page, title, render, width) ═════════════════════════════════════════════════════════════
 PAGES = [{"id": "studio", "name": "thonly.com · B-Studio"}, {"id": "alerts", "name": "thonly.com/alerts"}, {"id": "agent", "name": "B-Studio in your agent"}]
 SCREENS = [
-    ("T1", "studio", "Home: THonly's studio + the search", T1, 390), ("T1D", "studio", "Home, desktop", T1D, 1280),
+    ("T1", "studio", "Home: every maker's B-Studio", T1, 390), ("T1D", "studio", "Home, desktop", T1D, 1280), ("T1S", "studio", "THonly's own B-Studio: its films", T1S, 390),
     ("T2", "studio", "Search results, drawn", T2, 390), ("T2A", "studio", "Search: an app", T2A, 390), ("T2H", "studio", "Recent searches, in this browser", T2H, 390), ("T3", "studio", "Nothing matches", T3, 390), ("T4", "studio", "How the order is drawn", T4, 390),
     ("T5", "studio", "A maker's B-Studio (@name)", T5, 390), ("T6", "studio", "A B-Studio at a B:address", T6, 390), ("T7", "studio", "A business's B-Studio (tag)", T7, 390),
     ("T8", "studio", "A B-Skill: Thank After", T8, 390), ("T9", "studio", "A B-Skill: a price", T9, 390), ("T10", "studio", "A B-Skill made from another", T10, 390),
@@ -692,7 +705,7 @@ SCREENS = [
     ("M21", "agent", "Refused: a file nobody can read", M21, 390), ("M22", "agent", "Refused: looser terms than its parent", M22, 390),
 ]
 DARK = [("T8", "studio"), ("M3", "agent")]  # one dark pass per surface (Default 6)
-PUBLIC = {"T1", "T1D", "T2", "T2A", "T2H", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17"}  # public pages: the visit line
+PUBLIC = {"T1", "T1D", "T1S", "T2", "T2A", "T2H", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17"}  # public pages: the visit line
 PERSON = {"T5", "T6", "T15", "T17"}  # a page about a named person: the card, never a share button (Default 8; 333.eco hb-header.ts)
 
 
