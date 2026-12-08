@@ -192,3 +192,10 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:10px;bo
 .dots3 i:nth-child(2){opacity:.6}.dots3 i:nth-child(3){opacity:.3}
 .view .sheetrow{grid-template-columns:1fr;gap:8px}
 .studio .sm{font-family:var(--font-text);font-weight:500}  /* the heading faces (Khmer, serif) have no ℠ glyph on Android: tofu, found by /android 2026-12-07 */
+.makes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 16px}
+.mk{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:10px 4px;background:var(--surface);text-align:center;font-size:12px;line-height:1.3}
+.mk .spot{margin:0;width:40px;height:29px}
+.desk .makes{margin-top:16px}
+.hist{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 14px;margin:-8px 0 16px}
+.hi{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-dim)}
+.hi:first-of-type{border-top:0}

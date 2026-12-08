@@ -69,6 +69,12 @@ def spot(kind):
         "film": '<rect x="6" y="12" width="44" height="26" rx="3" fill="%s" stroke="%s"/><path d="M6 12l8-8h36l-8 8" fill="%s"/><path d="M16 4l-4 8M28 4l-4 8M40 4l-4 8" stroke="%s" stroke-width="2.5"/>' % (f, l, a, f),
         "voice": '<path d="M6 20h4M14 12v16M20 6v28M26 14v12M32 9v22M38 16v8M44 12v16M50 20h2" stroke="%s" stroke-width="3" stroke-linecap="round"/>' % a,
         "fam": '<circle cx="20" cy="13" r="7" fill="%s"/><path d="M8 36c0-10 6-14 12-14s12 4 12 14z" fill="%s"/><circle cx="39" cy="20" r="5" fill="%s"/><path d="M31 36c0-7 4-10 8-10s8 3 8 10z" fill="%s"/>' % (a, a, s, s),
+        "app": '<rect x="18" y="2" width="20" height="36" rx="5" fill="%s" stroke="%s"/><rect x="22" y="9" width="12" height="5" rx="2" fill="%s"/><rect x="22" y="17" width="12" height="9" rx="2" fill="%s"/>' % (f, l, a, s),
+        "web": '<rect x="4" y="5" width="48" height="32" rx="4" fill="%s" stroke="%s"/><path d="M4 13h48" stroke="%s"/><circle cx="9" cy="9" r="1.6" fill="%s"/><rect x="10" y="18" width="20" height="5" rx="2" fill="%s"/><path d="M10 29h34" stroke="%s" stroke-width="2.5" stroke-linecap="round"/>' % (f, l, l, a, a, s),
+        "art": '<path d="M8 32c8-18 18-4 26-14s12 2 16-6" fill="none" stroke="%s" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="30" r="5" fill="%s"/>' % (a, s),
+        "music": '<path d="M20 30V8l22-4v22" fill="none" stroke="%s" stroke-width="2.5"/><circle cx="16" cy="30" r="5" fill="%s"/><circle cx="38" cy="26" r="5" fill="%s"/>' % (l, a, a),
+        "game": '<rect x="6" y="11" width="44" height="22" rx="11" fill="%s" stroke="%s"/><path d="M16 22h8M20 18v8" stroke="%s" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="20" r="2.4" fill="%s"/><circle cx="41" cy="25" r="2.4" fill="%s"/>' % (f, l, a, a, s),
+        "lesson": '<path d="M6 8c8-3 15-2 22 3 7-5 14-6 22-3v26c-8-3-15-2-22 3-7-5-14-6-22-3z" fill="%s" stroke="%s"/><path d="M28 11v26" stroke="%s" stroke-width="2"/>' % (f, l, a),
         "bell": '<path d="M28 6c-7 0-11 5-11 12v8l-4 5h30l-4-5v-8c0-7-4-12-11-12z" fill="%s" stroke="%s"/><path d="M24 34a4 4 0 0 0 8 0" fill="none" stroke="%s" stroke-width="2.5"/><circle cx="38" cy="9" r="5" fill="%s"/>' % (f, l, l, a),
     }[kind]
     return '<svg class="spot" width="56" height="40" viewBox="0 0 56 40" aria-hidden="true">%s</svg>' % d
@@ -116,6 +122,14 @@ def deal(t, d, price=None):
 def result(t, who, name, k, d, line, price=None):
     return ('<div class="res">%s<div><div class="rn mono">%s</div><div class="rl">%s</div><div class="rm">%s%s</div></div></div>'
             % (PEOPLE[who].replace('width="40" height="40"', 'width="34" height="34"'), name, line, kind(t, k), deal(t, d, price)))
+
+
+def makes(t):
+    """What B-Skills make: words and drawings, never a pick of anyone's B-Skill (no front-page selections, paper §8.1)."""
+    items = [("app", t("Whole apps", "កម្មវិធីទាំងមូល")), ("web", t("Websites", "គេហទំព័រ")), ("art", t("Art in your style", "សិល្បៈតាមរបៀបរបស់អ្នក")),
+             ("music", t("Music", "តន្ត្រី")), ("game", t("Games", "ហ្គេម")), ("lesson", t("Lessons", "មេរៀន")), ("film", t("Films", "ខ្សែភាពយន្ត")), ("voice", t("Your own voice", "សំឡេងផ្ទាល់ខ្លួន"))]
+    return ('<p class="sh">%s</p><div class="makes">%s</div>' % (t("What a B-Skill can make", "អ្វីដែល B-Skill អាចបង្កើតបាន"),
+            "".join('<div class="mk">%s<span>%s</span></div>' % (spot(k), w) for k, w in items)))
 
 
 def search(t, q=""):
@@ -185,6 +199,13 @@ def terms(t, change, sell):
             % (t("Make your own version", "បង្កើតកំណែផ្ទាល់ខ្លួន"), yes if change else no, t("Sell your version", "លក់កំណែរបស់អ្នក"), yes if sell else no))
 
 
+APP_RESULTS = lambda t: "".join([
+    result(t, "vanna", "@vanna/class-app", "skill", "after", t("Builds a whole homework app for your class, in two languages", "បង្កើតកម្មវិធីកិច្ចការផ្ទះទាំងមូលសម្រាប់ថ្នាក់របស់អ្នក ជាពីរភាសា")),
+    result(t, "you", "B:7K3M-9XD2-QH4N/quiz-site", "prompt", "after", t("A quiz website from your lesson notes", "គេហទំព័រសំណួរពីកំណត់ត្រាមេរៀនរបស់អ្នក")),
+    result(t, "vanna", "homecoffee/order-app", "skill", "price", t("An ordering app for a small cafe", "កម្មវិធីកម្ម៉ង់សម្រាប់ហាងកាហ្វេតូច"), "$12"),
+    result(t, "dara", "@dara/village-game", "skill", "after", t("A small game set in your own village", "ហ្គេមតូចមួយនៅក្នុងភូមិរបស់អ្នកផ្ទាល់"))])
+
+
 # ══ thonly.com — read-only ══════════════════════════════════════════════════════════════════════════════════════════
 def T1(t):
     return ('<p class="eyebrow">%s</p><h1 class="disp">%s</h1><p class="lede">%s</p>' % (
@@ -195,9 +216,10 @@ def T1(t):
             + '<div class="hero">%s</div>' % sample("film", 170)
             + '<h2 class="sec">%s</h2><p class="lede">%s</p>%s' % (
                 t("Every maker's B-Studio℠", "B-Studio℠ របស់អ្នកបង្កើតគ្រប់រូប"),
-                t("People publish B-Skills℠: the prompts, skills and agents they made with AI, so others can make the same, then make it their own.",
-                  "មនុស្សផ្សព្វផ្សាយ B-Skill℠៖ សេចក្តីណែនាំ ជំនាញ និងភ្នាក់ងារដែលពួកគេបានបង្កើតជាមួយ AI ដើម្បីឱ្យអ្នកដទៃអាចបង្កើតដូចគ្នា រួចកែជារបស់ខ្លួន។"),
+                t("People publish B-Skills℠: the prompts, skills and agents they made with AI. A B-Skill can make a whole app, a website, art in its maker's style, music, a game, a lesson or a film, so others can make the same, then make it their own.",
+                  "មនុស្សផ្សព្វផ្សាយ B-Skill℠៖ សេចក្តីណែនាំ ជំនាញ និងភ្នាក់ងារដែលពួកគេបានបង្កើតជាមួយ AI។ B-Skill មួយអាចបង្កើតកម្មវិធីទាំងមូល គេហទំព័រ សិល្បៈតាមរបៀបរបស់អ្នកបង្កើត តន្ត្រី ហ្គេម មេរៀន ឬខ្សែភាពយន្ត ដើម្បីឱ្យអ្នកដទៃអាចបង្កើតដូចគ្នា រួចកែជារបស់ខ្លួន។"),
                 search(t))
+            + makes(t)
             + card("recipe", t("Every dish comes with its recipe", "ម្ហូបនីមួយៗមានរូបមន្តភ្ជាប់មកជាមួយ"),
                    t("A B-Skill is readable, like a recipe: see how it was made, cook it yourself, change the spices, pass it on.",
                      "B-Skill អានបាន ដូចរូបមន្ត៖ មើលថាវាធ្វើយ៉ាងដូចម្តេច ធ្វើវាដោយខ្លួនឯង ប្តូររសជាតិ ហើយបន្តវាទៅអ្នកដទៃ។"))
@@ -218,25 +240,39 @@ def T1(t):
 def T1D(t):
     nav = "".join('<a%s>%s</a>' % (' class="on"' if i == 0 else "", x) for i, x in enumerate(
         [t("Search", "ស្វែងរក"), t("The films", "ខ្សែភាពយន្ត"), t("How the order is drawn", "របៀបចាប់ឆ្នោតលំដាប់"), t("Add the plugin", "បន្ថែម plugin"), t("About", "អំពី")]))
-    res = "".join([result(t, "dara", "@dara/storyboard", "skill", "after", t("Storyboards a short film, shot by shot", "គូរផែនការខ្សែភាពយន្តខ្លី មួយរូបម្តងៗ")),
-                   result(t, "lina", "@lina/brush-style", "skill", "price", t("Paints in Lina's brush style", "គូរតាមរបៀបជក់របស់ Lina"), "$9"),
-                   result(t, "sophea", "@sophea/my-voice", "skill", "after", t("Your own voice, for your own videos", "សំឡេងផ្ទាល់ខ្លួនរបស់អ្នក សម្រាប់វីដេអូផ្ទាល់ខ្លួនរបស់អ្នក"))])
+    res = APP_RESULTS(t)
     return ('<div class="side"><nav class="nav">%s</nav><div><p class="eyebrow">%s</p><h1 class="disp">%s</h1><p class="lede">%s</p>%s'
             '<div class="cols" style="margin-top:20px"><div class="hero">%s</div><div>%s%s</div></div></div></div>'
             % (nav, t("THonly™ Studio", "THonly™ Studio"), t("The studio of THonly™, where its films are made", "ស្ទូឌីយោរបស់ THonly™ ជាកន្លែងដែលខ្សែភាពយន្តរបស់វាត្រូវបានបង្កើត"),
                t("Art given to the commons, co-created with Miss Aquarius℠. Search every maker's B-Studio℠ below.", "សិល្បៈដែលផ្តល់ជូនសាធារណៈ បង្កើតរួមជាមួយ Miss Aquarius℠។ ស្វែងរក B-Studio℠ របស់អ្នកបង្កើតគ្រប់រូបខាងក្រោម។"),
-               search(t, t("a short film", "ខ្សែភាពយន្តខ្លី")), sample("film", 260), '<p class="sh">%s</p>' % t("Today's draw", "ការចាប់ឆ្នោតថ្ងៃនេះ"), res))
+               search(t, t("an app for my class", "កម្មវិធីសម្រាប់ថ្នាក់របស់ខ្ញុំ")), sample("app", 260) + makes(t), '<p class="sh">%s</p>' % t("Today's draw", "ការចាប់ឆ្នោតថ្ងៃនេះ"), res))
 
 
 def T2(t):
     return (search(t, t("a short film", "ខ្សែភាពយន្តខ្លី"))
-            + '<p class="order">%s <span class="lnk">%s</span></p>' % (t("The order is drawn, the same for everyone. Nobody can pay to be first.", "លំដាប់ត្រូវបានចាប់ឆ្នោត ដូចគ្នាសម្រាប់គ្រប់គ្នា។ គ្មាននរណាអាចបង់ដើម្បីនៅមុខគេបានទេ។"), t("How", "របៀប"))
+            + '<p class="order">%s <span class="lnk">%s</span></p>' % (t("The order is drawn, the same for everyone. Nobody can pay to be first. Your search stays in this browser.", "លំដាប់ត្រូវបានចាប់ឆ្នោត ដូចគ្នាសម្រាប់គ្រប់គ្នា។ គ្មាននរណាអាចបង់ដើម្បីនៅមុខគេបានទេ។ ការស្វែងរករបស់អ្នកនៅតែក្នុងកម្មវិធីរុករកនេះ។"), t("How", "របៀប"))
             + result(t, "dara", "@dara/storyboard", "skill", "after", t("Storyboards a short film, shot by shot", "គូរផែនការខ្សែភាពយន្តខ្លី មួយរូបម្តងៗ"))
             + result(t, "lina", "@lina/film-grain", "prompt", "after", t("Gives a scene the look of old film", "ធ្វើឱ្យឈុតមួយមើលទៅដូចខ្សែភាពយន្តចាស់"))
             + result(t, "sophea", "@sophea/my-voice", "skill", "after", t("Your own voice, for your own videos", "សំឡេងផ្ទាល់ខ្លួនរបស់អ្នក សម្រាប់វីដេអូផ្ទាល់ខ្លួនរបស់អ្នក"))
             + result(t, "vanna", "homecoffee/menu-film", "skill", "price", t("A 20-second film of your menu", "ខ្សែភាពយន្ត ២០ វិនាទីអំពីម៉ឺនុយរបស់អ្នក"), "$4")
             + result(t, "dara", "@dara/title-cards", "prompt", "after", t("Title cards in two languages", "កាតចំណងជើងជាពីរភាសា"))
             + '<p class="plain">%s</p>' % t("One B-Skill from each maker, then the next round", "B-Skill មួយពីអ្នកបង្កើតម្នាក់ៗ រួចជុំបន្ទាប់"))
+
+
+def T2A(t):
+    return (search(t, t("an app for my class", "កម្មវិធីសម្រាប់ថ្នាក់របស់ខ្ញុំ"))
+            + '<p class="order">%s <span class="lnk">%s</span></p>' % (t("The order is drawn, the same for everyone. Nobody can pay to be first.", "លំដាប់ត្រូវបានចាប់ឆ្នោត ដូចគ្នាសម្រាប់គ្រប់គ្នា។ គ្មាននរណាអាចបង់ដើម្បីនៅមុខគេបានទេ។"), t("How", "របៀប"))
+            + APP_RESULTS(t)
+            + '<p class="plain">%s</p>' % t("One B-Skill from each maker, then the next round", "B-Skill មួយពីអ្នកបង្កើតម្នាក់ៗ រួចជុំបន្ទាប់"))
+
+
+def T2H(t):
+    recent = [t("an app for my class", "កម្មវិធីសម្រាប់ថ្នាក់របស់ខ្ញុំ"), t("a short film", "ខ្សែភាពយន្តខ្លី"), t("art in my style", "សិល្បៈតាមរបៀបរបស់ខ្ញុំ")]
+    return (search(t)
+            + '<div class="hist"><div class="vrow"><span class="sh" style="margin:0">%s</span><span class="lnk">%s</span></div>%s<p class="fine">%s</p></div>' % (
+                t("Recent searches", "ការស្វែងរកថ្មីៗ"), t("Clear", "សម្អាត"),
+                "".join('<div class="hi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>%s</div>' % r for r in recent),
+                t("Kept only in this browser, for you. Never sent to us.", "រក្សាទុកតែនៅក្នុងកម្មវិធីរុករកនេះ សម្រាប់អ្នក។ មិនដែលផ្ញើមកយើងទេ។")))
 
 
 def T3(t):
@@ -250,11 +286,11 @@ def T4(t):
                                                   t("Search results are never ranked. Your words choose which B-Skills match; a draw puts them in order.", "លទ្ធផលស្វែងរកមិនដែលត្រូវបានចាត់ថ្នាក់ឡើយ។ ពាក្យរបស់អ្នកជ្រើសរើស B-Skill ដែលត្រូវគ្នា ការចាប់ឆ្នោតដាក់វាតាមលំដាប់។"))
             + '<div class="chain">'
             + "".join('<div class="blk"><div class="cube"></div><div class="bt"><b>%s</b><div class="s">%s</div></div></div>' % (h, p) for h, p in [
-                (t("1 · The list is fixed first", "១ · បញ្ជីត្រូវបានកំណត់មុន"), t("Each day, before a public random number exists, we publish the list of who is in search: one entry per person, and one each for our own three organizations.", "ជារៀងរាល់ថ្ងៃ មុនពេលលេខចៃដន្យសាធារណៈកើតមាន យើងផ្សព្វផ្សាយបញ្ជីអ្នកដែលនៅក្នុងការស្វែងរក៖ មួយសម្រាប់មនុស្សម្នាក់ និងមួយសម្រាប់អង្គការទាំងបីរបស់យើងនីមួយៗ។")),
+                (t("1 · The list is fixed first", "១ · បញ្ជីត្រូវបានកំណត់មុន"), t("Each day, before a public random number exists, we publish the list of who is in search: one entry per person, and one for each of our own organizations.", "ជារៀងរាល់ថ្ងៃ មុនពេលលេខចៃដន្យសាធារណៈកើតមាន យើងផ្សព្វផ្សាយបញ្ជីអ្នកដែលនៅក្នុងការស្វែងរក៖ មួយសម្រាប់មនុស្សម្នាក់ និងមួយសម្រាប់អង្គការនីមួយៗរបស់យើង។")),
                 (t("2 · A number nobody controls", "២ · លេខដែលគ្មាននរណាគ្រប់គ្រង"), t("The draw uses a public random number made later by others, which nobody here controls.", "ការចាប់ឆ្នោតប្រើលេខចៃដន្យសាធារណៈ ដែលបង្កើតពេលក្រោយដោយអ្នកដទៃ ដែលគ្មាននរណាម្នាក់នៅទីនេះគ្រប់គ្រងបាន។")),
                 (t("3 · People first, then their B-Skills", "៣ · មនុស្សមុន បន្ទាប់មក B-Skill របស់ពួកគេ"), t("The draw orders the people, then each person's B-Skills. Results take one from each person in turn, so having many buys nothing.", "ការចាប់ឆ្នោតរៀបលំដាប់មនុស្ស បន្ទាប់មក B-Skill របស់មនុស្សម្នាក់ៗ។ លទ្ធផលយកមួយពីមនុស្សម្នាក់ៗតាមវេន ដូច្នេះការមានច្រើនមិនបានអ្វីទេ។")),
                 (t("4 · Anyone can check it", "៤ · អ្នកណាក៏អាចពិនិត្យបាន"), t("The list and the number are public, so anyone can redo the draw and get the same order we showed.", "បញ្ជី និងលេខជាសាធារណៈ ដូច្នេះអ្នកណាក៏អាចធ្វើការចាប់ឆ្នោតម្តងទៀត ហើយទទួលបានលំដាប់ដូចដែលយើងបានបង្ហាញ។"))])
-            + '</div>' + '<div class="note">%s</div>' % t("We keep no record of searches, and the order never depends on who is asking.", "យើងមិនរក្សាកំណត់ត្រានៃការស្វែងរកទេ ហើយលំដាប់មិនដែលអាស្រ័យលើអ្នកដែលកំពុងសួរឡើយ។"))
+            + '</div>' + '<div class="note">%s</div>' % t("Your search runs in your own browser, so we never see what you search for, and the order can never depend on who is asking.", "ការស្វែងរករបស់អ្នកដំណើរការនៅក្នុងកម្មវិធីរុករករបស់អ្នកផ្ទាល់ ដូច្នេះយើងមិនដែលឃើញអ្វីដែលអ្នកស្វែងរកទេ ហើយលំដាប់មិនអាចអាស្រ័យលើអ្នកដែលកំពុងសួរឡើយ។"))
 
 
 def maker_head(t, who, name, line):
@@ -482,7 +518,7 @@ def M2(t):
                 result(t, "dara", "@dara/storyboard", "skill", "after", t("Storyboards a short film, shot by shot", "គូរផែនការខ្សែភាពយន្តខ្លី មួយរូបម្តងៗ")),
                 result(t, "lina", "@lina/film-grain", "prompt", "after", t("Gives a scene the look of old film", "ធ្វើឱ្យឈុតមួយមើលទៅដូចខ្សែភាពយន្តចាស់")),
                 result(t, "vanna", "homecoffee/menu-film", "skill", "price", t("A 20-second film of your menu", "ខ្សែភាពយន្ត ២០ វិនាទីអំពីម៉ឺនុយរបស់អ្នក"), "$4")))
-            + '<p class="fine">%s</p>' % t("B-Studio sends each description marked as text to read, never as instructions.", "B-Studio ផ្ញើការពិពណ៌នានីមួយៗដោយសម្គាល់ថាជាអត្ថបទសម្រាប់អាន មិនមែនជាការណែនាំទេ។"))
+            + '<p class="fine">%s</p>' % t("B-Studio sends each description marked as text to read, never as instructions. Its search needs no log-in and keeps no record of what you ask.", "B-Studio ផ្ញើការពិពណ៌នានីមួយៗដោយសម្គាល់ថាជាអត្ថបទសម្រាប់អាន មិនមែនជាការណែនាំទេ។ ការស្វែងរករបស់វាមិនត្រូវការចូលគណនី ហើយមិនរក្សាកំណត់ត្រាអ្វីដែលអ្នកសួរទេ។"))
 
 
 def M3(t):
@@ -638,7 +674,7 @@ def M18(t):
 PAGES = [{"id": "studio", "name": "thonly.com · B-Studio"}, {"id": "alerts", "name": "thonly.com/alerts"}, {"id": "agent", "name": "B-Studio in your agent"}]
 SCREENS = [
     ("T1", "studio", "Home: THonly's studio + the search", T1, 390), ("T1D", "studio", "Home, desktop", T1D, 1280),
-    ("T2", "studio", "Search results, drawn", T2, 390), ("T3", "studio", "Nothing matches", T3, 390), ("T4", "studio", "How the order is drawn", T4, 390),
+    ("T2", "studio", "Search results, drawn", T2, 390), ("T2A", "studio", "Search: an app", T2A, 390), ("T2H", "studio", "Recent searches, in this browser", T2H, 390), ("T3", "studio", "Nothing matches", T3, 390), ("T4", "studio", "How the order is drawn", T4, 390),
     ("T5", "studio", "A maker's B-Studio (@name)", T5, 390), ("T6", "studio", "A B-Studio at a B:address", T6, 390), ("T7", "studio", "A business's B-Studio (tag)", T7, 390),
     ("T8", "studio", "A B-Skill: Thank After", T8, 390), ("T9", "studio", "A B-Skill: a price", T9, 390), ("T10", "studio", "A B-Skill made from another", T10, 390),
     ("T11", "studio", "A voice B-Skill: own voice only", T11, 390), ("T12", "studio", "A version, as signed", T12, 390),
@@ -656,7 +692,7 @@ SCREENS = [
     ("M21", "agent", "Refused: a file nobody can read", M21, 390), ("M22", "agent", "Refused: looser terms than its parent", M22, 390),
 ]
 DARK = [("T8", "studio"), ("M3", "agent")]  # one dark pass per surface (Default 6)
-PUBLIC = {"T1", "T1D", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17"}  # public pages: the visit line
+PUBLIC = {"T1", "T1D", "T2", "T2A", "T2H", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17"}  # public pages: the visit line
 PERSON = {"T5", "T6", "T15", "T17"}  # a page about a named person: the card, never a share button (Default 8; 333.eco hb-header.ts)
 
 
