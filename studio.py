@@ -238,15 +238,15 @@ def T1(t):
 
 
 def T1S(t):
-    return ('<p class="eyebrow">thonly.com/thonly</p><h1 class="disp">%s</h1><p class="lede">%s</p>' % (
+    return ('<p class="eyebrow">thonly.com/THonly</p><h1 class="disp">%s</h1><p class="lede">%s</p>' % (
                 t("The studio of THonly™, where its films are made", "ស្ទូឌីយោរបស់ THonly™ ជាកន្លែងដែលខ្សែភាពយន្តរបស់វាត្រូវបានបង្កើត"),
                 t("Art given to the commons, co-created with Miss Aquarius℠. THonly's own B-Studio, at its own address like every maker's. The films are made here and watched at thonly.net.",
                   "សិល្បៈដែលផ្តល់ជូនសាធារណៈ បង្កើតរួមជាមួយ Miss Aquarius℠។ B-Studio ផ្ទាល់របស់ THonly នៅអាសយដ្ឋានរបស់ខ្លួន ដូចអ្នកបង្កើតគ្រប់រូប។ ខ្សែភាពយន្តត្រូវបានបង្កើតនៅទីនេះ ហើយទស្សនានៅ thonly.net។"))
             + '<div class="hero">%s</div>' % sample("film", 190)
             + '<div class="btn ghost">%s</div>' % t("Watch the films at thonly.net", "ទស្សនាខ្សែភាពយន្តនៅ thonly.net")
             + '<p class="sh">%s</p>' % t("THonly's B-Skills", "B-Skill របស់ THonly")
-            + result(t, "thonly", "thonly/shot-list", "skill", "after", t("Turns a screenplay page into a shot list", "បំប្លែងទំព័ររឿងទៅជាបញ្ជីការថត"))
-            + result(t, "thonly", "thonly/khmer-subtitles", "prompt", "after", t("Subtitles in Khmer and English, timed to the cut", "អក្សររត់ជាភាសាខ្មែរ និងអង់គ្លេស តាមពេលវេលានៃការកាត់"))
+            + result(t, "thonly", "THonly/shot-list", "skill", "after", t("Turns a screenplay page into a shot list", "បំប្លែងទំព័ររឿងទៅជាបញ្ជីការថត"))
+            + result(t, "thonly", "THonly/khmer-subtitles", "prompt", "after", t("Subtitles in Khmer and English, timed to the cut", "អក្សររត់ជាភាសាខ្មែរ និងអង់គ្លេស តាមពេលវេលានៃការកាត់"))
             + '<p class="fine">%s</p>' % t("In search, THonly takes its turn like any maker: one entry, drawn.", "នៅក្នុងការស្វែងរក THonly ទទួលវេនរបស់ខ្លួនដូចអ្នកបង្កើតណាមួយ៖ មួយធាតុ ដោយការចាប់ឆ្នោត។"))
 
 
@@ -639,7 +639,7 @@ def M14(t):
             + view(t, '<h2 class="vh2">%s</h2><p class="sh">%s</p><div class="who">%s<div><b>@vanna</b><div class="s">%s</div></div></div><p>%s</p>%s' % (
                 t("Give privately", "ផ្តល់ដោយឯកជន"), t("To", "ទៅ"), PEOPLE["vanna"], t("found by exact name", "រកឃើញតាមឈ្មោះពិតប្រាកដ"),
                 t("Only the people you name can get it. No page shows it, and search never finds it.", "មានតែមនុស្សដែលអ្នកដាក់ឈ្មោះប៉ុណ្ណោះអាចទទួលបានវា។ គ្មានទំព័រណាបង្ហាញវាទេ ហើយការស្វែងរកមិនដែលរកឃើញវាឡើយ។"),
-                press_btn(t, t("Sign with HeartBank®", "ចុះហត្ថលេខាជាមួយ HeartBank®"), SIGN_TAB(t)))))
+                press_btn(t, t("Confirm with your passkey", "បញ្ជាក់ដោយសោសម្ងាត់របស់អ្នក"), SIGN_TAB(t)))))
 
 
 def M15(t):
