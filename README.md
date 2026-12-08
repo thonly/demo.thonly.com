@@ -1,6 +1,6 @@
 # demo.thonly.com
 
-Drawings of `billing.thonly.com`: the balance for compute and storage, in English and Khmer, with one dark pass. These are drawings. They charge nobody, nothing here is live, and every name and amount is made up.
+Drawings of **B-Studio** on `thonly.com` (the read-only site, its `/alerts` page, and B-Studio's views inside a person's agent) and of `billing.thonly.com` (the balance for compute and storage), in English and Khmer, with one dark pass per surface. B-Studio's boards come from `studio.py`, read by `build-boards.py`. These are drawings. They charge nobody, nothing here is live, and every name and amount is made up.
 
 **Front door:** <https://demo.thonly.com/> · **The wall** (every screen at once): <https://demo.thonly.com/wall.html>
 

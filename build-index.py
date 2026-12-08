@@ -23,24 +23,24 @@ page = """<!doctype html>
 <meta name="slurp" content="noindex,nofollow">
 <meta name="yandex" content="noindex,nofollow">
 <script src="./analytics.js"></script>
-<title>billing.thonly.com: drawings</title>
+<title>thonly.com: drawings</title>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://demo.thonly.com/">
-<meta property="og:site_name" content="billing.thonly.com: drawings">
-<meta property="og:title" content="billing.thonly.com: drawings">
-<meta property="og:description" content="The billing.thonly.com screens, drawn in English and Khmer. These are drawings. They charge nobody.">
-<meta property="og:image" content="https://demo.thonly.com/og.png">
+<meta property="og:site_name" content="thonly.com: drawings">
+<meta property="og:title" content="thonly.com: drawings">
+<meta property="og:description" content="B-Studio on thonly.com, and billing.thonly.com, drawn in English and Khmer. These are drawings. They charge nobody.">
+<meta property="og:image" content="https://demo.thonly.com/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="billing.thonly.com on a dark ground.">
+<meta property="og:image:alt" content="thonly.com drawings on a dark ground.">
 <link rel="manifest" href="site.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<meta name="description" content="Drawings of billing.thonly.com, the balance for compute and storage. English and Khmer.">
-<meta name="twitter:title" content="billing.thonly.com: drawings">
-<meta name="twitter:description" content="The billing.thonly.com screens, drawn in English and Khmer. These are drawings. They charge nobody.">
-<meta name="twitter:image" content="https://demo.thonly.com/og.png">
+<meta name="description" content="Drawings of B-Studio on thonly.com and of billing.thonly.com. English and Khmer.">
+<meta name="twitter:title" content="thonly.com: drawings">
+<meta name="twitter:description" content="B-Studio on thonly.com, and billing.thonly.com, drawn in English and Khmer. These are drawings. They charge nobody.">
+<meta name="twitter:image" content="https://demo.thonly.com/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0369a1">
 <style>[hidden]{display:none!important}
@@ -64,8 +64,8 @@ small{display:block;margin-top:2rem;color:var(--dim)}</style>
 <body>
 <main>
 <div class="top"><button type="button" class="share" id="share" aria-label="Share this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share</button></div>
-<h1>billing.thonly.com: drawings</h1>
-<p>billing.thonly.com is where you keep money for compute and storage in our apps: your balance, your history, your receipts, and the way to get back what you haven't spent.</p>
+<h1>thonly.com: drawings</h1>
+<p><b>B-Studio</b> is thonly.com: every maker's B-Studio, searchable, where people publish the prompts, skills and agents they made with AI, Thank After or for a price. The site only shows; people use it through their coding agent.</p><p><b>billing.thonly.com</b> is where you keep money for compute and storage in our apps: your balance, your history, your receipts, and the way to get back what you haven't spent.</p>
 <a class="start" href="wall.html"><b>Start here</b><br>Every screen on one wall. Drag to pan, pinch to zoom, tap a screen to open it.</a>
 <ul>%s</ul>
 <small>These are drawings. They charge nobody, and nothing here is live. The Khmer is our own placeholder until a native reader approves it. Visits are counted without cookies. Hidden from search by named crawler; shareable by link. This site counts visits without cookies.</small>

@@ -60,8 +60,8 @@ def emblem(size_em=".92em"):
 
 
 CARDS = {
-    "og.png": '<div class="inner"><h1 style="font-size:84px">billing.thonly.com</h1>'
-              '<p>Your balance for compute and storage. Drawings, in English and Khmer.</p></div>',
+    "og.png": '<div class="inner"><h1 style="font-size:84px">thonly.com</h1>'
+              '<p>B-Studio, and your balance for compute and storage. Drawings, in English and Khmer.</p></div>',
 }
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the billing.thonly.com artboards and canvas.json.
+"""Generate the demo.thonly.com artboards and canvas.json: billing.thonly.com's, and B-Studio's from studio.py.
 
     python3 build-boards.py && python3 build-index.py && python3 build-wall.py
 
@@ -12,6 +12,7 @@ The Khmer is OURS and UNREVIEWED; every Khmer board says so in its top band.
 """
 import hashlib, io, json, os, re
 from brand import EMBLEM, tok
+import studio  # B-Studio's boards (thonly.com, /alerts, the MCP App); same canvas, same stylesheet
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 390, 844
@@ -313,7 +314,7 @@ def main():
     hh = lambda f: max(H, int(hts.get(f, H)))
     tall_en = max([H] + [int(v) for k, v in hts.items() if not k.endswith("Km.html")])
     tall_km = max([H] + [int(v) for k, v in hts.items() if k.endswith("Km.html")])
-    pages = [{"id": "billing", "name": "billing.thonly.com"}, {"id": "family", "name": "Family"}, {"id": "admin", "name": "The KHQR queue"}, {"id": "apps", "name": "Inside the apps"}]
+    pages = studio.PAGES + [{"id": "billing", "name": "billing.thonly.com"}, {"id": "family", "name": "Family"}, {"id": "admin", "name": "The KHQR queue"}, {"id": "apps", "name": "Inside the apps"}]
     boards, col = [], {p["id"]: 0 for p in pages}
     rowy = {"en": 0, "km": tall_en + 160}
     for sid, pg, title, render in SCREENS:
@@ -325,7 +326,19 @@ def main():
     f = "B1Dark.html"  # one dark pass (Default 6)
     io.open(os.path.join(HERE, f), "w", encoding="utf-8").write(page("B1", B1, "en", dark=True).replace("@CSSV@", cssv))
     boards.append({"file": f, "page": "billing", "title": "B1 · dark pass, English", "w": W, "h": hh(f), "x": 0, "y": rowy["km"] + tall_km + 160})
-    canvas = {"pages": pages, "artboards": boards, "annotations": [], "launch": {"page": "billing", "view": "canvas"}}
+    xs = {p["id"]: 0 for p in studio.PAGES}
+    for sid, pg, title, render, w in studio.SCREENS:
+        for lang in ("en", "km"):
+            f = "%s%s.html" % (sid, "" if lang == "en" else "Km")
+            io.open(os.path.join(HERE, f), "w", encoding="utf-8").write(studio.page(sid, render, lang, w, False, cssv, BARRED, SHARE))
+            boards.append({"file": f, "page": pg, "title": "%s · %s, %s" % (sid, title, "English" if lang == "en" else "Khmer"), "w": w, "h": hh(f), "x": xs[pg], "y": rowy[lang]})
+        xs[pg] += w + 80
+    for sid, pg in studio.DARK:  # one dark pass per surface (Default 6)
+        sid0, _, title, render, w = [s for s in studio.SCREENS if s[0] == sid][0]
+        f = "%sDark.html" % sid
+        io.open(os.path.join(HERE, f), "w", encoding="utf-8").write(studio.page(sid, render, "en", w, True, cssv, BARRED, SHARE))
+        boards.append({"file": f, "page": pg, "title": "%s · dark pass, English" % sid, "w": w, "h": hh(f), "x": 0, "y": rowy["km"] + tall_km + 160})
+    canvas = {"pages": pages, "artboards": boards, "annotations": [], "launch": {"page": "studio", "view": "canvas"}}
     io.open(os.path.join(HERE, "canvas.json"), "w", encoding="utf-8").write(json.dumps(canvas, ensure_ascii=False, indent=1))
     print("%d artboards written · board.css v=%s" % (len(boards), cssv))
 

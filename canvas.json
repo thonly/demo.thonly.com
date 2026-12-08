@@ -1,6 +1,18 @@
 {
  "pages": [
   {
+   "id": "studio",
+   "name": "thonly.com · B-Studio"
+  },
+  {
+   "id": "alerts",
+   "name": "thonly.com/alerts"
+  },
+  {
+   "id": "agent",
+   "name": "B-Studio in your agent"
+  },
+  {
    "id": "billing",
    "name": "billing.thonly.com"
   },
@@ -34,7 +46,7 @@
    "w": 390,
    "h": 851,
    "x": 0,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B18.html",
@@ -52,7 +64,7 @@
    "w": 390,
    "h": 851,
    "x": 470,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B1.html",
@@ -70,7 +82,7 @@
    "w": 390,
    "h": 851,
    "x": 940,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B1Z.html",
@@ -88,7 +100,7 @@
    "w": 390,
    "h": 851,
    "x": 1410,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B2.html",
@@ -106,7 +118,7 @@
    "w": 390,
    "h": 851,
    "x": 1880,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B3.html",
@@ -124,7 +136,7 @@
    "w": 390,
    "h": 851,
    "x": 2350,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B3X.html",
@@ -142,7 +154,7 @@
    "w": 390,
    "h": 851,
    "x": 2820,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B14.html",
@@ -160,7 +172,7 @@
    "w": 390,
    "h": 851,
    "x": 3290,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B15.html",
@@ -178,7 +190,7 @@
    "w": 390,
    "h": 851,
    "x": 3760,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B4.html",
@@ -196,7 +208,7 @@
    "w": 390,
    "h": 851,
    "x": 4230,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B5.html",
@@ -214,7 +226,7 @@
    "w": 390,
    "h": 851,
    "x": 4700,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B6.html",
@@ -232,7 +244,7 @@
    "w": 390,
    "h": 851,
    "x": 5170,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B7.html",
@@ -250,7 +262,7 @@
    "w": 390,
    "h": 851,
    "x": 5640,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B8.html",
@@ -268,7 +280,7 @@
    "w": 390,
    "h": 851,
    "x": 6110,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B9.html",
@@ -286,7 +298,7 @@
    "w": 390,
    "h": 851,
    "x": 6580,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B10.html",
@@ -304,7 +316,7 @@
    "w": 390,
    "h": 851,
    "x": 7050,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B11.html",
@@ -322,7 +334,7 @@
    "w": 390,
    "h": 851,
    "x": 7520,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B12.html",
@@ -340,7 +352,7 @@
    "w": 390,
    "h": 851,
    "x": 7990,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B16.html",
@@ -358,7 +370,7 @@
    "w": 390,
    "h": 851,
    "x": 0,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B17.html",
@@ -376,7 +388,7 @@
    "w": 390,
    "h": 851,
    "x": 470,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "A1.html",
@@ -394,7 +406,7 @@
    "w": 390,
    "h": 865,
    "x": 0,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "S1.html",
@@ -412,7 +424,7 @@
    "w": 390,
    "h": 851,
    "x": 0,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "S2.html",
@@ -430,7 +442,7 @@
    "w": 390,
    "h": 851,
    "x": 470,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "S3.html",
@@ -448,7 +460,7 @@
    "w": 390,
    "h": 851,
    "x": 940,
-   "y": 1004
+   "y": 1958
   },
   {
    "file": "B1Dark.html",
@@ -457,12 +469,714 @@
    "w": 390,
    "h": 844,
    "x": 0,
-   "y": 2029
+   "y": 3990
+  },
+  {
+   "file": "T1.html",
+   "page": "studio",
+   "title": "T1 · Home: THonly's studio + the search, English",
+   "w": 390,
+   "h": 1798,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "file": "T1Km.html",
+   "page": "studio",
+   "title": "T1 · Home: THonly's studio + the search, Khmer",
+   "w": 390,
+   "h": 1850,
+   "x": 0,
+   "y": 1958
+  },
+  {
+   "file": "T1D.html",
+   "page": "studio",
+   "title": "T1D · Home, desktop, English",
+   "w": 1280,
+   "h": 844,
+   "x": 470,
+   "y": 0
+  },
+  {
+   "file": "T1DKm.html",
+   "page": "studio",
+   "title": "T1D · Home, desktop, Khmer",
+   "w": 1280,
+   "h": 844,
+   "x": 470,
+   "y": 1958
+  },
+  {
+   "file": "T2.html",
+   "page": "studio",
+   "title": "T2 · Search results, drawn, English",
+   "w": 390,
+   "h": 865,
+   "x": 1830,
+   "y": 0
+  },
+  {
+   "file": "T2Km.html",
+   "page": "studio",
+   "title": "T2 · Search results, drawn, Khmer",
+   "w": 390,
+   "h": 940,
+   "x": 1830,
+   "y": 1958
+  },
+  {
+   "file": "T3.html",
+   "page": "studio",
+   "title": "T3 · Nothing matches, English",
+   "w": 390,
+   "h": 844,
+   "x": 2300,
+   "y": 0
+  },
+  {
+   "file": "T3Km.html",
+   "page": "studio",
+   "title": "T3 · Nothing matches, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 2300,
+   "y": 1958
+  },
+  {
+   "file": "T4.html",
+   "page": "studio",
+   "title": "T4 · How the order is drawn, English",
+   "w": 390,
+   "h": 1010,
+   "x": 2770,
+   "y": 0
+  },
+  {
+   "file": "T4Km.html",
+   "page": "studio",
+   "title": "T4 · How the order is drawn, Khmer",
+   "w": 390,
+   "h": 1082,
+   "x": 2770,
+   "y": 1958
+  },
+  {
+   "file": "T5.html",
+   "page": "studio",
+   "title": "T5 · A maker's B-Studio (@name), English",
+   "w": 390,
+   "h": 844,
+   "x": 3240,
+   "y": 0
+  },
+  {
+   "file": "T5Km.html",
+   "page": "studio",
+   "title": "T5 · A maker's B-Studio (@name), Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 3240,
+   "y": 1958
+  },
+  {
+   "file": "T6.html",
+   "page": "studio",
+   "title": "T6 · A B-Studio at a B:address, English",
+   "w": 390,
+   "h": 844,
+   "x": 3710,
+   "y": 0
+  },
+  {
+   "file": "T6Km.html",
+   "page": "studio",
+   "title": "T6 · A B-Studio at a B:address, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 3710,
+   "y": 1958
+  },
+  {
+   "file": "T7.html",
+   "page": "studio",
+   "title": "T7 · A business's B-Studio (tag), English",
+   "w": 390,
+   "h": 844,
+   "x": 4180,
+   "y": 0
+  },
+  {
+   "file": "T7Km.html",
+   "page": "studio",
+   "title": "T7 · A business's B-Studio (tag), Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 4180,
+   "y": 1958
+  },
+  {
+   "file": "T8.html",
+   "page": "studio",
+   "title": "T8 · A B-Skill: Thank After, English",
+   "w": 390,
+   "h": 1731,
+   "x": 4650,
+   "y": 0
+  },
+  {
+   "file": "T8Km.html",
+   "page": "studio",
+   "title": "T8 · A B-Skill: Thank After, Khmer",
+   "w": 390,
+   "h": 1766,
+   "x": 4650,
+   "y": 1958
+  },
+  {
+   "file": "T9.html",
+   "page": "studio",
+   "title": "T9 · A B-Skill: a price, English",
+   "w": 390,
+   "h": 1627,
+   "x": 5120,
+   "y": 0
+  },
+  {
+   "file": "T9Km.html",
+   "page": "studio",
+   "title": "T9 · A B-Skill: a price, Khmer",
+   "w": 390,
+   "h": 1675,
+   "x": 5120,
+   "y": 1958
+  },
+  {
+   "file": "T10.html",
+   "page": "studio",
+   "title": "T10 · A B-Skill made from another, English",
+   "w": 390,
+   "h": 1733,
+   "x": 5590,
+   "y": 0
+  },
+  {
+   "file": "T10Km.html",
+   "page": "studio",
+   "title": "T10 · A B-Skill made from another, Khmer",
+   "w": 390,
+   "h": 1807,
+   "x": 5590,
+   "y": 1958
+  },
+  {
+   "file": "T11.html",
+   "page": "studio",
+   "title": "T11 · A voice B-Skill: own voice only, English",
+   "w": 390,
+   "h": 1792,
+   "x": 6060,
+   "y": 0
+  },
+  {
+   "file": "T11Km.html",
+   "page": "studio",
+   "title": "T11 · A voice B-Skill: own voice only, Khmer",
+   "w": 390,
+   "h": 1872,
+   "x": 6060,
+   "y": 1958
+  },
+  {
+   "file": "T12.html",
+   "page": "studio",
+   "title": "T12 · A version, as signed, English",
+   "w": 390,
+   "h": 844,
+   "x": 6530,
+   "y": 0
+  },
+  {
+   "file": "T12Km.html",
+   "page": "studio",
+   "title": "T12 · A version, as signed, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 6530,
+   "y": 1958
+  },
+  {
+   "file": "T13.html",
+   "page": "studio",
+   "title": "T13 · A version with a security notice, English",
+   "w": 390,
+   "h": 844,
+   "x": 7000,
+   "y": 0
+  },
+  {
+   "file": "T13Km.html",
+   "page": "studio",
+   "title": "T13 · A version with a security notice, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 7000,
+   "y": 1958
+  },
+  {
+   "file": "T14.html",
+   "page": "studio",
+   "title": "T14 · Taken down, English",
+   "w": 390,
+   "h": 844,
+   "x": 7470,
+   "y": 0
+  },
+  {
+   "file": "T14Km.html",
+   "page": "studio",
+   "title": "T14 · Taken down, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 7470,
+   "y": 1958
+  },
+  {
+   "file": "P1.html",
+   "page": "alerts",
+   "title": "P1 · Turn on alerts, English",
+   "w": 390,
+   "h": 844,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "file": "P1Km.html",
+   "page": "alerts",
+   "title": "P1 · Turn on alerts, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 0,
+   "y": 1958
+  },
+  {
+   "file": "P2.html",
+   "page": "alerts",
+   "title": "P2 · Alerts on, English",
+   "w": 390,
+   "h": 844,
+   "x": 470,
+   "y": 0
+  },
+  {
+   "file": "P2Km.html",
+   "page": "alerts",
+   "title": "P2 · Alerts on, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 470,
+   "y": 1958
+  },
+  {
+   "file": "P3.html",
+   "page": "alerts",
+   "title": "P3 · iPhone: Home Screen first, English",
+   "w": 390,
+   "h": 844,
+   "x": 940,
+   "y": 0
+  },
+  {
+   "file": "P3Km.html",
+   "page": "alerts",
+   "title": "P3 · iPhone: Home Screen first, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 940,
+   "y": 1958
+  },
+  {
+   "file": "P4.html",
+   "page": "alerts",
+   "title": "P4 · The link was used, English",
+   "w": 390,
+   "h": 844,
+   "x": 1410,
+   "y": 0
+  },
+  {
+   "file": "P4Km.html",
+   "page": "alerts",
+   "title": "P4 · The link was used, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 1410,
+   "y": 1958
+  },
+  {
+   "file": "P5.html",
+   "page": "alerts",
+   "title": "P5 · Alerts blocked in this browser, English",
+   "w": 390,
+   "h": 844,
+   "x": 1880,
+   "y": 0
+  },
+  {
+   "file": "P5Km.html",
+   "page": "alerts",
+   "title": "P5 · Alerts blocked in this browser, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 1880,
+   "y": 1958
+  },
+  {
+   "file": "M1.html",
+   "page": "agent",
+   "title": "M1 · Connect B-Studio, English",
+   "w": 390,
+   "h": 844,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "file": "M1Km.html",
+   "page": "agent",
+   "title": "M1 · Connect B-Studio, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 0,
+   "y": 1958
+  },
+  {
+   "file": "M2.html",
+   "page": "agent",
+   "title": "M2 · Search, English",
+   "w": 390,
+   "h": 844,
+   "x": 470,
+   "y": 0
+  },
+  {
+   "file": "M2Km.html",
+   "page": "agent",
+   "title": "M2 · Search, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 470,
+   "y": 1958
+  },
+  {
+   "file": "M3.html",
+   "page": "agent",
+   "title": "M3 · A B-Skill, checked, English",
+   "w": 390,
+   "h": 1211,
+   "x": 940,
+   "y": 0
+  },
+  {
+   "file": "M3Km.html",
+   "page": "agent",
+   "title": "M3 · A B-Skill, checked, Khmer",
+   "w": 390,
+   "h": 1288,
+   "x": 940,
+   "y": 1958
+  },
+  {
+   "file": "M4.html",
+   "page": "agent",
+   "title": "M4 · Before install, English",
+   "w": 390,
+   "h": 844,
+   "x": 1410,
+   "y": 0
+  },
+  {
+   "file": "M4Km.html",
+   "page": "agent",
+   "title": "M4 · Before install, Khmer",
+   "w": 390,
+   "h": 865,
+   "x": 1410,
+   "y": 1958
+  },
+  {
+   "file": "M5.html",
+   "page": "agent",
+   "title": "M5 · Installed, English",
+   "w": 390,
+   "h": 844,
+   "x": 1880,
+   "y": 0
+  },
+  {
+   "file": "M5Km.html",
+   "page": "agent",
+   "title": "M5 · Installed, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 1880,
+   "y": 1958
+  },
+  {
+   "file": "M6.html",
+   "page": "agent",
+   "title": "M6 · An update is offered, English",
+   "w": 390,
+   "h": 844,
+   "x": 2350,
+   "y": 0
+  },
+  {
+   "file": "M6Km.html",
+   "page": "agent",
+   "title": "M6 · An update is offered, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 2350,
+   "y": 1958
+  },
+  {
+   "file": "M7.html",
+   "page": "agent",
+   "title": "M7 · Buy, English",
+   "w": 390,
+   "h": 844,
+   "x": 2820,
+   "y": 0
+  },
+  {
+   "file": "M7Km.html",
+   "page": "agent",
+   "title": "M7 · Buy, Khmer",
+   "w": 390,
+   "h": 915,
+   "x": 2820,
+   "y": 1958
+  },
+  {
+   "file": "M8.html",
+   "page": "agent",
+   "title": "M8 · Thank the maker, English",
+   "w": 390,
+   "h": 844,
+   "x": 3290,
+   "y": 0
+  },
+  {
+   "file": "M8Km.html",
+   "page": "agent",
+   "title": "M8 · Thank the maker, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 3290,
+   "y": 1958
+  },
+  {
+   "file": "M9.html",
+   "page": "agent",
+   "title": "M9 · Make your own version, English",
+   "w": 390,
+   "h": 844,
+   "x": 3760,
+   "y": 0
+  },
+  {
+   "file": "M9Km.html",
+   "page": "agent",
+   "title": "M9 · Make your own version, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 3760,
+   "y": 1958
+  },
+  {
+   "file": "M10.html",
+   "page": "agent",
+   "title": "M10 · Publish 1: what was read, English",
+   "w": 390,
+   "h": 844,
+   "x": 4230,
+   "y": 0
+  },
+  {
+   "file": "M10Km.html",
+   "page": "agent",
+   "title": "M10 · Publish 1: what was read, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 4230,
+   "y": 1958
+  },
+  {
+   "file": "M11.html",
+   "page": "agent",
+   "title": "M11 · Publish 2: your terms, English",
+   "w": 390,
+   "h": 844,
+   "x": 4700,
+   "y": 0
+  },
+  {
+   "file": "M11Km.html",
+   "page": "agent",
+   "title": "M11 · Publish 2: your terms, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 4700,
+   "y": 1958
+  },
+  {
+   "file": "M12.html",
+   "page": "agent",
+   "title": "M12 · Publish 3: scan, then sign, English",
+   "w": 390,
+   "h": 868,
+   "x": 5170,
+   "y": 0
+  },
+  {
+   "file": "M12Km.html",
+   "page": "agent",
+   "title": "M12 · Publish 3: scan, then sign, Khmer",
+   "w": 390,
+   "h": 949,
+   "x": 5170,
+   "y": 1958
+  },
+  {
+   "file": "M13.html",
+   "page": "agent",
+   "title": "M13 · Published, English",
+   "w": 390,
+   "h": 844,
+   "x": 5640,
+   "y": 0
+  },
+  {
+   "file": "M13Km.html",
+   "page": "agent",
+   "title": "M13 · Published, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 5640,
+   "y": 1958
+  },
+  {
+   "file": "M14.html",
+   "page": "agent",
+   "title": "M14 · Give privately, English",
+   "w": 390,
+   "h": 844,
+   "x": 6110,
+   "y": 0
+  },
+  {
+   "file": "M14Km.html",
+   "page": "agent",
+   "title": "M14 · Give privately, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 6110,
+   "y": 1958
+  },
+  {
+   "file": "M15.html",
+   "page": "agent",
+   "title": "M15 · Getting paid, English",
+   "w": 390,
+   "h": 965,
+   "x": 6580,
+   "y": 0
+  },
+  {
+   "file": "M15Km.html",
+   "page": "agent",
+   "title": "M15 · Getting paid, Khmer",
+   "w": 390,
+   "h": 1038,
+   "x": 6580,
+   "y": 1958
+  },
+  {
+   "file": "M16.html",
+   "page": "agent",
+   "title": "M16 · What's new (the bell), English",
+   "w": 390,
+   "h": 844,
+   "x": 7050,
+   "y": 0
+  },
+  {
+   "file": "M16Km.html",
+   "page": "agent",
+   "title": "M16 · What's new (the bell), Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 7050,
+   "y": 1958
+  },
+  {
+   "file": "M17.html",
+   "page": "agent",
+   "title": "M17 · Alerts on your phone: the link, English",
+   "w": 390,
+   "h": 844,
+   "x": 7520,
+   "y": 0
+  },
+  {
+   "file": "M17Km.html",
+   "page": "agent",
+   "title": "M17 · Alerts on your phone: the link, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 7520,
+   "y": 1958
+  },
+  {
+   "file": "M18.html",
+   "page": "agent",
+   "title": "M18 · A security notice, English",
+   "w": 390,
+   "h": 844,
+   "x": 7990,
+   "y": 0
+  },
+  {
+   "file": "M18Km.html",
+   "page": "agent",
+   "title": "M18 · A security notice, Khmer",
+   "w": 390,
+   "h": 851,
+   "x": 7990,
+   "y": 1958
+  },
+  {
+   "file": "T8Dark.html",
+   "page": "studio",
+   "title": "T8 · dark pass, English",
+   "w": 390,
+   "h": 1731,
+   "x": 0,
+   "y": 3990
+  },
+  {
+   "file": "M3Dark.html",
+   "page": "agent",
+   "title": "M3 · dark pass, English",
+   "w": 390,
+   "h": 1211,
+   "x": 0,
+   "y": 3990
   }
  ],
  "annotations": [],
  "launch": {
-  "page": "billing",
+  "page": "studio",
   "view": "canvas"
  }
 }
