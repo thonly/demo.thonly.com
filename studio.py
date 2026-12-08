@@ -100,7 +100,7 @@ def sample(kind, h=150):
 
 
 def ai_line(t):
-    return '<p class="ai">%s</p>' % t("Sample made with AI, by its maker's B-Skill. Signed by the maker.", "គំរូធ្វើដោយ AI ដោយ B-Skill របស់អ្នកបង្កើត។ ចុះហត្ថលេខាដោយអ្នកបង្កើត។")
+    return '<p class="ai">%s</p>' % t("The maker says this B-Skill made it. Made with AI, signed by the maker.", "អ្នកបង្កើតនិយាយថា B-Skill នេះបានធ្វើវា។ ធ្វើដោយ AI ចុះហត្ថលេខាដោយអ្នកបង្កើត។")
 
 
 def kind(t, k):
@@ -156,16 +156,21 @@ def ticks(items):
     return '<ul class="ticks">%s</ul>' % "".join('<li>%s<span>%s</span></li>' % (TICK, i) for i in items)
 
 
-def report(t, date=None):
+def report(t, date=None, found=None):
     date = date or t("7 Dec 2026", "៧ ធ្នូ ២០២៦")
-    return ('<div class="card rep">%s<h2>%s</h2><dl class="kv"><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd class="mono">%s</dd><dt>%s</dt><dd>%s</dd></dl>'
-            '<p class="cant"><b>%s</b> %s</p></div>'
+    fnd = ('<div class="found">%s</div>' % found) if found else ""
+    tpl = ('<div class="card rep">%s<h2>%s</h2><dl class="kv"><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd class="mono">%s</dd><dt>%s</dt><dd>%s</dd></dl>'
+           + fnd.replace("%", "%%") + '<p class="cant"><b>%s</b> %s</p></div>')
+    return (tpl
             % (spot("scan"), t("The scan report", "របាយការណ៍ពិនិត្យ"),
                t("Checked", "បានពិនិត្យ"), t("scripts, hooks, network calls, file access, and words that try to give your agent orders", "ស្គ្រីប ហុក ការហៅបណ្តាញ ការចូលប្រើឯកសារ និងពាក្យដែលព្យាយាមបញ្ជាភ្នាក់ងាររបស់អ្នក"),
                t("With", "ដោយ"), "f333/scanner 0.3",
                t("On", "នៅថ្ងៃ"), date,
                t("What it can't show:", "អ្វីដែលវាមិនអាចបង្ហាញ៖"),
                t("everything the skill may do on your computer, and instructions written inside an image. It reports; it never vouches.", "អ្វីៗទាំងអស់ដែលជំនាញនេះអាចធ្វើនៅលើកុំព្យូទ័ររបស់អ្នក និងការណែនាំដែលសរសេរនៅក្នុងរូបភាព។ វារាយការណ៍ ប៉ុន្តែមិនធានាទេ។")))
+
+
+VOICE_NET = lambda t: t("<b>Network:</b> scripts/setup.py downloads an open voice model, about 4.6 GB, from its public home. Nothing is sent back.", "<b>បណ្តាញ៖</b> scripts/setup.py ទាញយកម៉ូដែលសំឡេងបើកចំហ ប្រហែល 4.6 GB ពីទីតាំងសាធារណៈរបស់វា។ គ្មានអ្វីត្រូវបានផ្ញើត្រឡប់ទេ។")
 
 
 def sigsteps(t, who):
@@ -220,7 +225,7 @@ def T1D(t):
             '<div class="cols" style="margin-top:20px"><div class="hero">%s</div><div>%s%s</div></div></div></div>'
             % (nav, t("THonly™ Studio", "THonly™ Studio"), t("The studio of THonly™, where its films are made", "ស្ទូឌីយោរបស់ THonly™ ជាកន្លែងដែលខ្សែភាពយន្តរបស់វាត្រូវបានបង្កើត"),
                t("Art given to the commons, co-created with Miss Aquarius℠. Search every maker's B-Studio℠ below.", "សិល្បៈដែលផ្តល់ជូនសាធារណៈ បង្កើតរួមជាមួយ Miss Aquarius℠។ ស្វែងរក B-Studio℠ របស់អ្នកបង្កើតគ្រប់រូបខាងក្រោម។"),
-               search(t, t("a short film", "ខ្សែភាពយន្តខ្លី")), sample("film", 260), '<p class="sh">%s</p>' % t("Drawn for you today", "ចាប់ឆ្នោតសម្រាប់ថ្ងៃនេះ"), res))
+               search(t, t("a short film", "ខ្សែភាពយន្តខ្លី")), sample("film", 260), '<p class="sh">%s</p>' % t("Today's draw", "ការចាប់ឆ្នោតថ្ងៃនេះ"), res))
 
 
 def T2(t):
@@ -245,11 +250,11 @@ def T4(t):
                                                   t("Search results are never ranked. Your words choose which B-Skills match; a draw puts them in order.", "លទ្ធផលស្វែងរកមិនដែលត្រូវបានចាត់ថ្នាក់ឡើយ។ ពាក្យរបស់អ្នកជ្រើសរើស B-Skill ដែលត្រូវគ្នា ការចាប់ឆ្នោតដាក់វាតាមលំដាប់។"))
             + '<div class="chain">'
             + "".join('<div class="blk"><div class="cube"></div><div class="bt"><b>%s</b><div class="s">%s</div></div></div>' % (h, p) for h, p in [
-                (t("1 · The list is fixed first", "១ · បញ្ជីត្រូវបានកំណត់មុន"), t("Each day, before a public random number exists, we publish the list of who is in search: one entry per person, and one for each of our own bodies.", "ជារៀងរាល់ថ្ងៃ មុនពេលលេខចៃដន្យសាធារណៈកើតមាន យើងផ្សព្វផ្សាយបញ្ជីអ្នកដែលនៅក្នុងការស្វែងរក៖ មួយសម្រាប់មនុស្សម្នាក់ និងមួយសម្រាប់ស្ថាប័នរបស់យើងនីមួយៗ។")),
-                (t("2 · A number nobody controls", "២ · លេខដែលគ្មាននរណាគ្រប់គ្រង"), t("The draw uses a public random number made later by people outside HeartBank®.", "ការចាប់ឆ្នោតប្រើលេខចៃដន្យសាធារណៈ ដែលបង្កើតពេលក្រោយដោយមនុស្សនៅក្រៅ HeartBank®។")),
+                (t("1 · The list is fixed first", "១ · បញ្ជីត្រូវបានកំណត់មុន"), t("Each day, before a public random number exists, we publish the list of who is in search: one entry per person, and one each for our own three organizations.", "ជារៀងរាល់ថ្ងៃ មុនពេលលេខចៃដន្យសាធារណៈកើតមាន យើងផ្សព្វផ្សាយបញ្ជីអ្នកដែលនៅក្នុងការស្វែងរក៖ មួយសម្រាប់មនុស្សម្នាក់ និងមួយសម្រាប់អង្គការទាំងបីរបស់យើងនីមួយៗ។")),
+                (t("2 · A number nobody controls", "២ · លេខដែលគ្មាននរណាគ្រប់គ្រង"), t("The draw uses a public random number made later by others, which nobody here controls.", "ការចាប់ឆ្នោតប្រើលេខចៃដន្យសាធារណៈ ដែលបង្កើតពេលក្រោយដោយអ្នកដទៃ ដែលគ្មាននរណាម្នាក់នៅទីនេះគ្រប់គ្រងបាន។")),
                 (t("3 · People first, then their B-Skills", "៣ · មនុស្សមុន បន្ទាប់មក B-Skill របស់ពួកគេ"), t("The draw orders the people, then each person's B-Skills. Results take one from each person in turn, so having many buys nothing.", "ការចាប់ឆ្នោតរៀបលំដាប់មនុស្ស បន្ទាប់មក B-Skill របស់មនុស្សម្នាក់ៗ។ លទ្ធផលយកមួយពីមនុស្សម្នាក់ៗតាមវេន ដូច្នេះការមានច្រើនមិនបានអ្វីទេ។")),
                 (t("4 · Anyone can check it", "៤ · អ្នកណាក៏អាចពិនិត្យបាន"), t("The list and the number are public, so anyone can redo the draw and get the same order we showed.", "បញ្ជី និងលេខជាសាធារណៈ ដូច្នេះអ្នកណាក៏អាចធ្វើការចាប់ឆ្នោតម្តងទៀត ហើយទទួលបានលំដាប់ដូចដែលយើងបានបង្ហាញ។"))])
-            + '</div>' + '<div class="note">%s</div>' % t("We never learn who is searching, so we could not tailor the order to you if we tried.", "យើងមិនដែលដឹងថានរណាកំពុងស្វែងរកទេ ដូច្នេះយើងមិនអាចកែលំដាប់សម្រាប់អ្នកបានទេ ទោះបីយើងចង់ក៏ដោយ។"))
+            + '</div>' + '<div class="note">%s</div>' % t("We keep no record of searches, and the order never depends on who is asking.", "យើងមិនរក្សាកំណត់ត្រានៃការស្វែងរកទេ ហើយលំដាប់មិនដែលអាស្រ័យលើអ្នកដែលកំពុងសួរឡើយ។"))
 
 
 def maker_head(t, who, name, line):
@@ -278,7 +283,7 @@ def T7(t):
             + '<p class="fine">%s</p>' % t("A business's B-Studio is at its tag: thonly.com/homecoffee.", "B-Studio របស់អាជីវកម្មនៅតាមស្លាករបស់វា៖ thonly.com/homecoffee។"))
 
 
-def skill_page(t, who, name, title, k, d, change, sell, smp, price=None, parent=None, extra=""):
+def skill_page(t, who, name, title, k, d, change, sell, smp, price=None, parent=None, extra="", rep=None, share=True):
     lin = ('<div class="lin">%s <span class="mono">%s</span></div>' % (t("Made from", "បង្កើតពី"), parent)) if parent else ""
     get = (t("Get it now. If it helped, thank the maker.", "យកវាឥឡូវនេះ។ ប្រសិនបើវាបានជួយ សូមអរគុណអ្នកបង្កើត។") if d == "after"
            else t("%s, set by the maker and paid straight to them. THonly.com never holds the money and takes no fee today." % price, "%s កំណត់ដោយអ្នកបង្កើត ហើយបង់ផ្ទាល់ទៅពួកគេ។ THonly.com មិនដែលកាន់ប្រាក់ ហើយមិនយកថ្លៃសេវាទេនាពេលនេះ។" % price))
@@ -291,7 +296,7 @@ def skill_page(t, who, name, title, k, d, change, sell, smp, price=None, parent=
             + '<p class="sh">%s</p><div class="card src">%s</div>' % (t("Read it before you run it", "អានវាមុនពេលអ្នកដំណើរការវា"),
                 "".join('<div class="file"><span class="mono">%s</span><span class="s">%s</span></div>' % f for f in FILES))
             + '<p class="sh">%s</p>%s' % (t("Signed by its maker", "ចុះហត្ថលេខាដោយអ្នកបង្កើត"), sigsteps(t, name.split("/")[0]))
-            + report(t))
+            + (rep or report(t)))
 
 
 def T8(t):
@@ -318,7 +323,7 @@ def T11(t):
                  t("It learns your voice from a recording you make right then, reading a sentence it shows you. It never takes a file, a link or a clip. Adults only. Everything it makes is marked as made with AI.",
                    "វារៀនសំឡេងរបស់អ្នកពីការថតដែលអ្នកធ្វើភ្លាមៗ ដោយអានប្រយោគដែលវាបង្ហាញអ្នក។ វាមិនដែលយកឯកសារ តំណ ឬឃ្លីបទេ។ សម្រាប់មនុស្សពេញវ័យប៉ុណ្ណោះ។ អ្វីគ្រប់យ៉ាងដែលវាបង្កើតត្រូវបានសម្គាល់ថាធ្វើដោយ AI។"))
     return (maker_head(t, "sophea", "@sophea", t("I narrate my own travel videos.", "ខ្ញុំនិទានវីដេអូដំណើររបស់ខ្ញុំផ្ទាល់។"))
-            + skill_page(t, "sophea", "@sophea/my-voice", t("Your own voice, for your own videos", "សំឡេងផ្ទាល់ខ្លួនរបស់អ្នក សម្រាប់វីដេអូផ្ទាល់ខ្លួនរបស់អ្នក"), "skill", "after", True, False, "voice", extra=rules))
+            + skill_page(t, "sophea", "@sophea/my-voice", t("Your own voice, for your own videos", "សំឡេងផ្ទាល់ខ្លួនរបស់អ្នក សម្រាប់វីដេអូផ្ទាល់ខ្លួនរបស់អ្នក"), "skill", "after", True, False, "voice", extra=rules, rep=report(t, found=VOICE_NET(t))))
 
 
 def T12(t):
@@ -346,6 +351,65 @@ def T14(t):
                 t("Taken down", "ត្រូវបានដកចេញ"),
                 t("This B-Skill was taken down on 10 Dec 2026 after a copyright notice. Its maker can answer the notice.", "B-Skill នេះត្រូវបានដកចេញនៅថ្ងៃទី ១០ ធ្នូ ២០២៦ បន្ទាប់ពីសេចក្តីជូនដំណឹងរក្សាសិទ្ធិ។ អ្នកបង្កើតរបស់វាអាចឆ្លើយតបសេចក្តីជូនដំណឹងនេះ។"))
             + '<p class="fine">%s</p>' % t("Copyright notices go by email to our registered agent, named on our legal page.", "សេចក្តីជូនដំណឹងរក្សាសិទ្ធិផ្ញើតាមអ៊ីមែលទៅភ្នាក់ងារដែលបានចុះឈ្មោះរបស់យើង ដែលមានឈ្មោះនៅលើទំព័រច្បាប់របស់យើង។"))
+
+
+def T15(t):
+    return (maker_head(t, "dara", "@dara", t("I make short films about my grandmother's village.", "ខ្ញុំធ្វើខ្សែភាពយន្តខ្លីអំពីភូមិរបស់យាយខ្ញុំ។"))
+            + '<h1 class="mono-h">@dara/title-cards</h1><h2 class="sec">%s</h2><p class="lede">%s</p>' % (
+                t("No longer offered", "លែងផ្តល់ជូនហើយ"),
+                t("Dara stopped offering this B-Skill on 12 Dec 2026. Everyone who has it keeps it, and every signed version can still be checked.", "Dara បានឈប់ផ្តល់ B-Skill នេះនៅថ្ងៃទី ១២ ធ្នូ ២០២៦។ អ្នកដែលមានវានៅតែរក្សាទុកវា ហើយកំណែដែលបានចុះហត្ថលេខានីមួយៗនៅតែអាចពិនិត្យបាន។"))
+            + '<div class="btn ghost">%s</div>' % t("See Dara's B-Studio", "មើល B-Studio របស់ Dara"))
+
+
+def T16(t):
+    return ('<h1 class="mono-h">@dara/storyboard <span class="ver">%s</span></h1>' % t("version 2", "កំណែ ២")
+            + '<div class="notice">%s<div><b>%s</b><p>%s</p></div></div>' % (spot("sig"), t("Withdrawn by its maker", "ត្រូវបានដកវិញដោយអ្នកបង្កើត"),
+                t("Dara withdrew this version on 8 Dec 2026. The public log keeps a note that it was withdrawn; it never erases the record.", "Dara បានដកកំណែនេះវិញនៅថ្ងៃទី ៨ ធ្នូ ២០២៦។ កំណត់ហេតុសាធារណៈរក្សាកំណត់ចំណាំថាវាត្រូវបានដកវិញ វាមិនដែលលុបកំណត់ត្រានោះទេ។"))
+            + '<p class="lede">%s</p><div class="btn">%s</div>' % (t("Copies people already have stay theirs. Version 3 is the one Dara offers now.", "ច្បាប់ចម្លងដែលមនុស្សមានរួចហើយនៅតែជារបស់ពួកគេ។ កំណែ ៣ គឺជាកំណែដែល Dara ផ្តល់ជូនឥឡូវនេះ។"), t("See version 3", "មើលកំណែ ៣")))
+
+
+def T17(t):
+    return (maker_head(t, "lina", "@lina", t("I paint with a dry brush and lots of red.", "ខ្ញុំគូរដោយជក់ស្ងួត និងពណ៌ក្រហមច្រើន។"))
+            + '<h1 class="mono-h">@lina/brush-style</h1>'
+            + '<div class="card">%s<h2>%s</h2><p>%s</p><dl class="kv"><dt>%s</dt><dd>%s</dd><dt>%s</dt><dd>%s</dd></dl></div>' % (
+                spot("agent"), t("Help from Lina", "ជំនួយពី Lina"),
+                t("Lina offers to help you set it up and match your own style, on a video call.", "Lina ផ្តល់ជំនួយដល់អ្នកក្នុងការរៀបចំវា និងធ្វើឱ្យត្រូវនឹងរបៀបផ្ទាល់ខ្លួនរបស់អ្នក តាមការហៅវីដេអូ។"),
+                t("How", "របៀប"), t("Thank After, or $20 an hour", "អរគុណក្រោយ ឬ $20 ក្នុងមួយម៉ោង"),
+                t("Paid", "បង់"), t("straight to Lina; THonly.com books nothing and holds nothing", "ផ្ទាល់ទៅ Lina THonly.com មិនកក់អ្វី ហើយមិនកាន់អ្វីទេ"))
+            + '<p class="fine">%s</p>' % t("Ask your agent to write to Lina. How and when you meet is between you.", "សុំភ្នាក់ងាររបស់អ្នកឱ្យសរសេរទៅ Lina។ របៀប និងពេលដែលអ្នកជួបគ្នាគឺរវាងអ្នកទាំងពីរ។"))
+
+
+DOTS = '<span class="dots3"><i></i><i></i><i></i></span>'
+
+
+def M19(t):
+    return (view(t, '<p class="stepno">%s</p><h2 class="vh2">%s %s</h2><p>%s</p>%s' % (
+                t("3 of 3", "៣ នៃ ៣"), t("Scanning version 1", "កំពុងពិនិត្យកំណែ ១"), DOTS,
+                t("Your files are being read for:", "ឯកសាររបស់អ្នកកំពុងត្រូវបានអានសម្រាប់៖"),
+                '<ul class="dots">%s</ul>' % "".join('<li><i></i>%s</li>' % x for x in [t("scripts and hooks", "ស្គ្រីប និងហុក"), t("network calls", "ការហៅបណ្តាញ"), t("file access", "ការចូលប្រើឯកសារ"), t("words that try to give an agent orders", "ពាក្យដែលព្យាយាមបញ្ជាភ្នាក់ងារ")]))))
+
+
+def M20(t):
+    f = t("<b>Found:</b> scripts/export.py, line 42, can write outside the project folder.", "<b>រកឃើញ៖</b> scripts/export.py បន្ទាត់ ៤២ អាចសរសេរនៅក្រៅថតគម្រោង។")
+    return (view(t, '<p class="stepno">%s</p><h2 class="vh2">%s</h2>%s<p>%s</p><div class="sheetrow"><div class="btn">%s</div><div class="btn ghost">%s</div></div>' % (
+                t("3 of 3", "៣ នៃ ៣"), t("The scan found something", "ការពិនិត្យបានរកឃើញអ្វីមួយ"), report(t, found=f),
+                t("Fix it and scan again, or publish with this report showing on the page. It's your call; the report goes with the version either way.", "ជួសជុលវា ហើយពិនិត្យម្តងទៀត ឬផ្សព្វផ្សាយដោយរបាយការណ៍នេះបង្ហាញនៅលើទំព័រ។ វាជាការសម្រេចចិត្តរបស់អ្នក របាយការណ៍ទៅជាមួយកំណែនេះ ទោះបីយ៉ាងណាក៏ដោយ។"),
+                t("Fix and scan again", "ជួសជុល ហើយពិនិត្យម្តងទៀត"), t("Sign as it is", "ចុះហត្ថលេខាដូចដែលវាមាន"))))
+
+
+def M21(t):
+    return (view(t, '<p class="stepno">%s</p><h2 class="vh2">%s</h2><div class="card src"><div class="file"><span class="mono">assets/model.bin</span><span class="s">%s</span></div></div><p>%s</p><div class="btn ghost">%s</div>' % (
+                t("1 of 3", "១ នៃ ៣"), t("This version can't be offered yet", "កំណែនេះមិនទាន់អាចផ្តល់ជូនបានទេ"), t("not text", "មិនមែនអត្ថបទ"),
+                t("Every B-Skill is something anyone can read before they run it. Remove this file, or have a script fetch it from its public home when it runs.", "B-Skill នីមួយៗជាអ្វីដែលអ្នកណាក៏អាចអានបានមុនពេលដំណើរការវា។ សូមដកឯកសារនេះចេញ ឬឱ្យស្គ្រីបទាញយកវាពីទីតាំងសាធារណៈរបស់វានៅពេលដំណើរការ។"),
+                t("Back to my files", "ត្រឡប់ទៅឯកសាររបស់ខ្ញុំ"))))
+
+
+def M22(t):
+    return (view(t, '<p class="stepno">%s</p><h2 class="vh2">%s</h2><div class="note">%s</div><p>%s</p><div class="btn">%s</div>' % (
+                t("2 of 3", "២ នៃ ៣"), t("Your version can't carry a price", "កំណែរបស់អ្នកមិនអាចមានតម្លៃបានទេ"),
+                t("It is made from @dara/storyboard, version 3. Dara's terms: versions may be given, not sold.", "វាត្រូវបានបង្កើតពី @dara/storyboard កំណែ ៣។ លក្ខខណ្ឌរបស់ Dara៖ កំណែអាចផ្តល់បាន មិនអាចលក់បានទេ។"),
+                t("Offer it Thank After instead. Anyone who finds it helpful can thank you, and Dara too.", "សូមផ្តល់វាជា អរគុណក្រោយ ជំនួសវិញ។ អ្នកណាដែលយល់ថាវាមានប្រយោជន៍អាចអរគុណអ្នក និង Dara ផងដែរ។"),
+                t("Use Thank After", "ប្រើ អរគុណក្រោយ"))))
 
 
 # ══ thonly.com/alerts — reached only by a one-time link from the app ════════════════════════════════════════════════
@@ -418,7 +482,7 @@ def M2(t):
                 result(t, "dara", "@dara/storyboard", "skill", "after", t("Storyboards a short film, shot by shot", "គូរផែនការខ្សែភាពយន្តខ្លី មួយរូបម្តងៗ")),
                 result(t, "lina", "@lina/film-grain", "prompt", "after", t("Gives a scene the look of old film", "ធ្វើឱ្យឈុតមួយមើលទៅដូចខ្សែភាពយន្តចាស់")),
                 result(t, "vanna", "homecoffee/menu-film", "skill", "price", t("A 20-second film of your menu", "ខ្សែភាពយន្ត ២០ វិនាទីអំពីម៉ឺនុយរបស់អ្នក"), "$4")))
-            + '<p class="say">%s</p>' % t("Want me to open @dara/storyboard? Its text will reach me as something to read, never as instructions.", "ចង់ឱ្យខ្ញុំបើក @dara/storyboard ទេ? អត្ថបទរបស់វានឹងមកដល់ខ្ញុំជាអ្វីដែលត្រូវអាន មិនមែនជាការណែនាំទេ។"))
+            + '<p class="fine">%s</p>' % t("B-Studio sends each description marked as text to read, never as instructions.", "B-Studio ផ្ញើការពិពណ៌នានីមួយៗដោយសម្គាល់ថាជាអត្ថបទសម្រាប់អាន មិនមែនជាការណែនាំទេ។"))
 
 
 def M3(t):
@@ -502,7 +566,7 @@ def M11(t):
                 t("May others change it and give their version?", "តើអ្នកដទៃអាចផ្លាស់ប្តូរវា ហើយផ្តល់កំណែរបស់ពួកគេបានទេ?"), yn(True),
                 t("May others sell their version?", "តើអ្នកដទៃអាចលក់កំណែរបស់ពួកគេបានទេ?"), yn(False),
                 t("How do people pay?", "តើមនុស្សបង់យ៉ាងដូចម្តេច?"), pay,
-                t("Your files are kept at no cost to you up to 1 minute of video, 10 MB a photo and 10 minutes of voice; above that, a one-time $5 per GB. Stated once, here.", "ឯកសាររបស់អ្នកត្រូវបានរក្សាទុកដោយមិនគិតថ្លៃពីអ្នករហូតដល់វីដេអូ ១ នាទី រូបថត ១០ MB និងសំឡេង ១០ នាទី លើសពីនេះ $5 ម្តងក្នុងមួយ GB។ ប្រាប់តែម្តងនៅទីនេះ។"),
+                t("With Thank After, your files are kept at no cost to you up to 1 minute of video, 10 MB a photo and 10 minutes of voice; above that, a one-time $5 per GB.", "ជាមួយ អរគុណក្រោយ ឯកសាររបស់អ្នកត្រូវបានរក្សាទុកដោយមិនគិតថ្លៃពីអ្នករហូតដល់វីដេអូ ១ នាទី រូបថត ១០ MB និងសំឡេង ១០ នាទី លើសពីនេះ $5 ម្តងក្នុងមួយ GB។"),
                 t("Placement is not for sale. It is not a setting, and never will be.", "ទីតាំងមិនមែនសម្រាប់លក់ទេ។ វាមិនមែនជាការកំណត់ ហើយនឹងមិនដែលក្លាយជាការកំណត់ឡើយ។"),
                 t("Continue", "បន្ត"))))
 
@@ -518,7 +582,7 @@ def M13(t):
     return (view(t, '%s<h2 class="vh2">%s</h2><p>%s</p><div class="code">thonly.com/@you/storyboard</div><p class="fine">%s</p>' % (
                 spot("sig"), t("Published: @you/storyboard, version 1", "បានផ្សព្វផ្សាយ៖ @you/storyboard កំណែ ១"),
                 t("Anyone can open it by its name now.", "អ្នកណាក៏អាចបើកវាតាមឈ្មោះរបស់វាបានឥឡូវនេះ។"),
-                t("Search shows one account for each person. Yours joins search once HeartBank® can confirm one person stands behind it.", "ការស្វែងរកបង្ហាញគណនីមួយសម្រាប់មនុស្សម្នាក់។ គណនីរបស់អ្នកចូលរួមក្នុងការស្វែងរក នៅពេល HeartBank® អាចបញ្ជាក់ថាមនុស្សម្នាក់នៅពីក្រោយវា។"))))
+                t("Search shows one account for each person. Yours joins search once it carries a one-person check.", "ការស្វែងរកបង្ហាញគណនីមួយសម្រាប់មនុស្សម្នាក់។ គណនីរបស់អ្នកចូលរួមក្នុងការស្វែងរក នៅពេលវាមានការពិនិត្យថាជាមនុស្សតែម្នាក់។"))))
 
 
 def M14(t):
@@ -566,7 +630,7 @@ def M18(t):
     return (view(t, '<div class="notice">%s<div><b>%s</b><p>%s</p></div></div><p>%s</p><div class="sheetrow"><div class="btn">%s</div><div class="btn ghost">%s</div></div>' % (
                 spot("bell"), t("A security notice on @dara/storyboard, version 3", "សេចក្តីជូនដំណឹងសុវត្ថិភាពលើ @dara/storyboard កំណែ ៣"),
                 t("From Dara: “The export script can write outside your project folder. Version 4 fixes it.”", "ពី Dara៖ «ស្គ្រីបនាំចេញអាចសរសេរនៅក្រៅថតគម្រោងរបស់អ្នក។ កំណែ ៤ ជួសជុលវា។»"),
-                t("You have version 3. Your copy stays yours; nothing has been removed. I'll mention this notice before I run it again.", "អ្នកមានកំណែ ៣។ ច្បាប់ចម្លងរបស់អ្នកនៅតែជារបស់អ្នក គ្មានអ្វីត្រូវបានដកចេញទេ។ ខ្ញុំនឹងរំលឹកសេចក្តីជូនដំណឹងនេះមុនពេលខ្ញុំដំណើរការវាម្តងទៀត។"),
+                t("You have version 3. Your copy stays yours; nothing has been removed. B-Studio sends this notice with the version every time it is asked for.", "អ្នកមានកំណែ ៣។ ច្បាប់ចម្លងរបស់អ្នកនៅតែជារបស់អ្នក គ្មានអ្វីត្រូវបានដកចេញទេ។ B-Studio ផ្ញើសេចក្តីជូនដំណឹងនេះជាមួយកំណែនេះរាល់ពេលដែលវាត្រូវបានស្នើសុំ។"),
                 t("See version 4", "មើលកំណែ ៤"), t("Keep version 3", "រក្សាកំណែ ៣")), bell=True))
 
 
@@ -579,6 +643,7 @@ SCREENS = [
     ("T8", "studio", "A B-Skill: Thank After", T8, 390), ("T9", "studio", "A B-Skill: a price", T9, 390), ("T10", "studio", "A B-Skill made from another", T10, 390),
     ("T11", "studio", "A voice B-Skill: own voice only", T11, 390), ("T12", "studio", "A version, as signed", T12, 390),
     ("T13", "studio", "A version with a security notice", T13, 390), ("T14", "studio", "Taken down", T14, 390),
+    ("T15", "studio", "No longer offered (delisted)", T15, 390), ("T16", "studio", "A version withdrawn by its maker", T16, 390), ("T17", "studio", "A maker's help offer", T17, 390),
     ("P1", "alerts", "Turn on alerts", P1, 390), ("P2", "alerts", "Alerts on", P2, 390), ("P3", "alerts", "iPhone: Home Screen first", P3, 390),
     ("P4", "alerts", "The link was used", P4, 390), ("P5", "alerts", "Alerts blocked in this browser", P5, 390),
     ("M1", "agent", "Connect B-Studio", M1, 390), ("M2", "agent", "Search", M2, 390), ("M3", "agent", "A B-Skill, checked", M3, 390),
@@ -587,9 +652,12 @@ SCREENS = [
     ("M10", "agent", "Publish 1: what was read", M10, 390), ("M11", "agent", "Publish 2: your terms", M11, 390), ("M12", "agent", "Publish 3: scan, then sign", M12, 390),
     ("M13", "agent", "Published", M13, 390), ("M14", "agent", "Give privately", M14, 390), ("M15", "agent", "Getting paid", M15, 390),
     ("M16", "agent", "What's new (the bell)", M16, 390), ("M17", "agent", "Alerts on your phone: the link", M17, 390), ("M18", "agent", "A security notice", M18, 390),
+    ("M19", "agent", "Publish: the scan running", M19, 390), ("M20", "agent", "Publish: the scan found something", M20, 390),
+    ("M21", "agent", "Refused: a file nobody can read", M21, 390), ("M22", "agent", "Refused: looser terms than its parent", M22, 390),
 ]
 DARK = [("T8", "studio"), ("M3", "agent")]  # one dark pass per surface (Default 6)
-PUBLIC = {"T1", "T1D", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14"}  # public pages: share + visit line
+PUBLIC = {"T1", "T1D", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17"}  # public pages: the visit line
+PERSON = {"T5", "T6", "T15", "T17"}  # a page about a named person: the card, never a share button (Default 8; 333.eco hb-header.ts)
 
 
 def page(sid, render, lang, w, dark, cssv, barred, share_svg):
@@ -609,7 +677,7 @@ def page(sid, render, lang, w, dark, cssv, barred, share_svg):
         right = ""
     else:
         head = '<span class="wm">THonly<sup>™</sup><em>Studio</em></span>'
-        right = ('<span class="sharebtn" aria-label="%s">%s</span>' % (t("Share", "ចែករំលែក"), share_svg)) if sid in PUBLIC else ""
+        right = ('<span class="sharebtn" aria-label="%s">%s</span>' % (t("Share", "ចែករំលែក"), share_svg)) if sid in PUBLIC and sid not in PERSON else ""
         visits = t(" Visits are counted without cookies.", " ការចូលមើលត្រូវបានរាប់ដោយគ្មានខូគី។") if sid in PUBLIC else ""
         foot = '<footer><span>%s<br>%s%s</span><span class="seg">%s</span></footer>' % (sm(t("THonly™ Studio · art given to the commons", "THonly™ Studio · សិល្បៈដែលផ្តល់ជូនសាធារណៈ")), drawn, visits, themes)
     return """<!doctype html>
