@@ -191,3 +191,4 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:10px;bo
 .dots3 i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .dots3 i:nth-child(2){opacity:.6}.dots3 i:nth-child(3){opacity:.3}
 .view .sheetrow{grid-template-columns:1fr;gap:8px}
+.studio .sm{font-family:var(--font-text);font-weight:500}  /* the heading faces (Khmer, serif) have no ℠ glyph on Android: tofu, found by /android 2026-12-07 */
